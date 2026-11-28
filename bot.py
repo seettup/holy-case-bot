@@ -156,19 +156,23 @@ async def main():
     SimpleRequestHandler(dispatcher=dp, bot=bot, secret_token=WEBHOOK_SECRET).register(app, path=webhook_path)
     setup_application(app, dp, bot=bot)
 
-    await bot.set_webhook(f"{BASE_URL}{webhook_path}", secret_token=WEBHOOK_SECRET)
     runner = web.AppRunner(app)
     await runner.setup()
     site = web.TCPSite(runner, host="0.0.0.0", port=PORT)
     await site.start()
-    print(f"HOLY CASE webhook server listening on 0.0.0.0:{PORT}")
+    print(f"HOLY CASE HTTP server listening on 0.0.0.0:{PORT}", flush=True)
 
     try:
+        # Open the Render port before contacting Telegram, so Render can detect it.
+        await bot.set_webhook(f"{BASE_URL}{webhook_path}", secret_token=WEBHOOK_SECRET)
+        print("Telegram webhook registered successfully", flush=True)
         await asyncio.Event().wait()
     finally:
         await runner.cleanup()
-        await bot.delete_webhook()
-        await bot.session.close()
+        try:
+            await bot.delete_webhook()
+        finally:
+            await bot.session.close()
 
 
 if __name__ == "__main__":
