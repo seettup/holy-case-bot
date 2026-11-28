@@ -1,20 +1,24 @@
-HOLY CASE — Telegram demo bot
-=============================
+HOLY CASE — demo Telegram bot + Mini App
 
-This is a free entertainment demo. It uses virtual demo coins only.
-There are no deposits, cash stakes, cash prizes, transfers, or withdrawals.
+ВАЖНО:
+- Это демоверсия с виртуальными монетами и заранее заданными наградами.
+- Монеты и карточки не имеют денежной стоимости.
+- Нет платежей, ставок, вывода денег, продажи/передачи предметов или настоящего NFT minting.
+- База SQLite хранится в DB_PATH (по умолчанию /tmp/holy_case.sqlite3). На Render файлы в /tmp могут исчезнуть при перезапуске. Для постоянного хранения настройте Persistent Disk и DB_PATH на путь диска.
 
-Files:
-- bot.py
-- requirements.txt
+Файлы:
+bot.py
+requirements.txt
+webapp/index.html
 
-Environment variables:
-- BOT_TOKEN: token from @BotFather (keep it secret; never post it in chats or GitHub)
-- ADMIN_ID: not required in this starter version
+Render:
+Build Command: pip install -r requirements.txt
+Start Command: python bot.py
+Environment:
+BOT_TOKEN = токен из BotFather (не публикуйте)
+WEBHOOK_SECRET = секретная строка
+ADMIN_IDS = ваш Telegram numeric ID (без кавычек; несколько ID через запятую)
+RENDER_EXTERNAL_URL = Render задаёт автоматически
 
-Run on a Python 3.10+ host:
-1. Install dependencies: pip install -r requirements.txt
-2. Set BOT_TOKEN in the host's secret/environment-variable settings.
-3. Start: python bot.py
-
-The bot stores demo balances and collections in a local SQLite database.
+После загрузки файлов нажмите Manual Deploy -> Deploy latest commit.
+В Telegram откройте бота и отправьте /start.
